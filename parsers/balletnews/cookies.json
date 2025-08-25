@@ -1,0 +1,52 @@
+[
+  {
+    "name": "_I_",
+    "value": "34961d46976295b6a26455911b972f150e585f197c4b291eb3335cdf08ba1e95-1756150483",
+    "domain": ".balletnews.co.uk",
+    "path": "/",
+    "expires": 1758742486.220141,
+    "httpOnly": true,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "_gid",
+    "value": "GA1.3.1185093897.1756152093",
+    "domain": ".balletnews.co.uk",
+    "path": "/",
+    "expires": 1756238515,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "_gat",
+    "value": "1",
+    "domain": ".balletnews.co.uk",
+    "path": "/",
+    "expires": 1756152152,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "_ga_ZSXL5Q8C97",
+    "value": "GS2.1.s1756152094$o1$g1$t1756152115$j39$l0$h0",
+    "domain": ".balletnews.co.uk",
+    "path": "/",
+    "expires": 1790712115.766426,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "_ga",
+    "value": "GA1.1.1591171489.1756152093",
+    "domain": ".balletnews.co.uk",
+    "path": "/",
+    "expires": 1790712115.766644,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  }
+]
