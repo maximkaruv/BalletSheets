@@ -16,7 +16,7 @@ class StealthBrowser:
         self.playwright = None
 
 
-    # Запускаем браузер
+    # Запускаем стелс-браузер
     async def start(self):
         self.playwright = await async_playwright().start()
         self.browser = await self.playwright.chromium.launch(
@@ -46,12 +46,13 @@ class StealthBrowser:
 
         # Блокируем ненужные ресурсы
         async def block_resources(route):
-            if route.request.resource_type in ["image", "stylesheet", "font"]:
+            if route.request.resource_type in ["stylesheet", "font"]:
                 await route.abort()
             else:
                 await route.continue_()
         await self.context.route("**/*", block_resources)
 
+        # Запускаем стелс-режим
         stealth = Stealth()
         await stealth.apply_stealth_async(self.context)
 
@@ -63,14 +64,12 @@ class StealthBrowser:
 
 
     # Получаем чистый html страницы
-    async def get_page_content(self, url, timeout_=6000, wait_selector=None):
-        await self.page.goto(url, timeout=timeout_, wait_until="networkidle")
-        await self.page.wait_for_load_state("networkidle")
-
+    async def get_page_content(self, url, wait_selector=None):
+        await self.page.goto(url, timeout=6000)
+        # await self.page.wait_for_load_state("networkidle")
         if wait_selector:
             await self.page.wait_for_selector(wait_selector)
-
-        await asyncio.sleep(3)
+        # await asyncio.sleep(3)
 
         # Сохраняем cookies на будущее
         try:
@@ -80,13 +79,13 @@ class StealthBrowser:
         except Exception as e:
             print(f"[WARN] Не удалось сохранить cookies: {e}")
 
-        page_content = await self.page.content()
-        result = html.unescape(page_content)
+        html = await self.page.content()
+        # result = html.unescape(page_content)
 
         with open('fetch/last_fetch.html', 'w', encoding='utf-8') as f:
-            f.write(result)
+            f.write(html)
 
-        return result
+        return html
 
 
     # Закрываем браузер
